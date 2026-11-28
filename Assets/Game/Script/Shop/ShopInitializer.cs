@@ -9,6 +9,7 @@ public class ShopInitializer : MonoBehaviour
 
     [SerializeField] private ResourceWallet _resourceWallet;
     [SerializeField] private PickSwitcher _pickSwitcher;
+    [SerializeField] private SFX _sfx;
 
     private readonly List<PickItem> _items = new();
 
@@ -76,7 +77,7 @@ public class ShopInitializer : MonoBehaviour
         }
 
         if (_items.Count > 0)
-            Select(_pickSwitcher._currentPickIndex);
+            Select(_pickSwitcher.CurrentPickIndex);
     }
 
     private void OnPickButtonClicked(int index)
@@ -113,6 +114,7 @@ public class ShopInitializer : MonoBehaviour
         _items[index].SetPurchased(true);
 
         Select(index);
+        _sfx.PlayHammerSound();
     }
 
     private void SelectPick(int index)

@@ -64,7 +64,6 @@ public class PickAttack : MonoBehaviour, IPickAttack
     private void AddResource(ResourceType resourceType, int amount)
     {
         _resourceWallet.AddResource(resourceType, amount);
-
         if (_resource != null)
         {
             _resource.ResourceDestroyed -= AddResource;

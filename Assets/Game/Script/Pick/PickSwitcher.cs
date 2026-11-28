@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PickSwitcher : MonoBehaviour
@@ -8,17 +7,28 @@ public class PickSwitcher : MonoBehaviour
 
     private bool[] _isPurchased;
     private GameObject _currentPick;
-    public int _currentPickIndex;
+    private int _currentPickIndex;
+    private bool _initialized;
 
-    public int Count => _picks.Length;
+    public int Count => _picks != null ? _picks.Length : 0;
+    public int CurrentPickIndex => _currentPickIndex;
+
+    private void Awake()
+    {
+        Initialize();
+    }
 
     public void Initialize()
     {
-        SaveData saveData = Save.LoadGame();
-        _isPurchased = new bool[_picks.Length];
-
-        if (_picks.Length == 0)
+        if (_initialized)
             return;
+
+        if (_picks == null || _picks.Length == 0)
+            return;
+
+        SaveData saveData = Save.LoadGame();
+
+        _isPurchased = new bool[_picks.Length];
 
         for (int i = 0; i < _picks.Length; i++)
         {
@@ -26,7 +36,7 @@ public class PickSwitcher : MonoBehaviour
                 _picks[i].SetActive(false);
 
             if (saveData.PurchasedPick != null &&
-              i < saveData.PurchasedPick.Length)
+                i < saveData.PurchasedPick.Length)
             {
                 _isPurchased[i] = saveData.PurchasedPick[i];
             }
@@ -34,9 +44,16 @@ public class PickSwitcher : MonoBehaviour
 
         _isPurchased[0] = true;
 
-        if (saveData.PurchasedPickCount >= 0 && saveData.PurchasedPickCount < _picks.Length &&
+        _currentPickIndex = 0;
+
+        if (saveData.PurchasedPickCount >= 0 &&
+            saveData.PurchasedPickCount < _picks.Length &&
             _isPurchased[saveData.PurchasedPickCount])
+        {
             _currentPickIndex = saveData.PurchasedPickCount;
+        }
+
+        _initialized = true;
 
         UseItem(_currentPickIndex);
     }
@@ -67,14 +84,11 @@ public class PickSwitcher : MonoBehaviour
         if (!_isPurchased[index])
             return false;
 
-        if (_picks[index] == null)
-            return false;
-
         if (_currentPick != null)
             _currentPick.SetActive(false);
 
         _currentPick = _picks[index];
-       _currentPickIndex = index;
+        _currentPickIndex = index;
 
         _currentPick.SetActive(true);
 
@@ -85,22 +99,27 @@ public class PickSwitcher : MonoBehaviour
             _pickAnimation.SetAnimation(animator);
 
         SavePick();
+
         return true;
     }
 
     private bool IsValidIndex(int index)
     {
         return _isPurchased != null &&
-           index >= 0 &&
-           index < _picks.Length &&
-           _picks[index] != null;
+               _picks != null &&
+               index >= 0 &&
+               index < _picks.Length &&
+               _picks[index] != null;
     }
 
     public void SavePick()
     {
+        if (_isPurchased == null)
+            return;
+
         SaveData saveData = Save.LoadGame();
 
-        saveData.PurchasedPick = _isPurchased;
+        saveData.PurchasedPick = (bool[])_isPurchased.Clone();
         saveData.PurchasedPickCount = _currentPickIndex;
 
         Save.SaveGame(saveData);

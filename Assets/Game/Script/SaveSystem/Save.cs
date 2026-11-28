@@ -1,23 +1,24 @@
+using System.IO;
 using UnityEngine;
 
 public static class Save
 {
-    private const string SaveKey = "PlayerPrefs";
+    private static string SavePath =>
+       Path.Combine(Application.persistentDataPath, "SaveData.json");
 
     public static void SaveGame(SaveData data)
     {
-        string json = JsonUtility.ToJson(data);
+        string json = JsonUtility.ToJson(data, true);
 
-        PlayerPrefs.SetString(SaveKey, json);
-        PlayerPrefs.Save();
+        File.WriteAllText(SavePath, json);
     }
 
     public static SaveData LoadGame()
     {
-        if (!PlayerPrefs.HasKey(SaveKey))
+        if (!File.Exists(SavePath))
             return CreateDefaultData();
 
-        string json = PlayerPrefs.GetString(SaveKey);
+        string json = File.ReadAllText(SavePath);
 
         return JsonUtility.FromJson<SaveData>(json);
     }

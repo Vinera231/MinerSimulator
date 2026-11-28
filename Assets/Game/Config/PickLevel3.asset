@@ -18,4 +18,4 @@ MonoBehaviour:
   _prefab: {fileID: 7523870564151877373, guid: 9857524cb7c98de49aa3a2e56bbea438, type: 3}
   _pickPurchase:
     _amount: 20
-    _type: 1
+    _type: 3

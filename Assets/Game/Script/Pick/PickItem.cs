@@ -6,8 +6,7 @@ using UnityEngine.UI;
 public class PickItem : MonoBehaviour
 {
     private const string RockName = "<sprite name=\"Rock3\">";
-    private const string OreName = "<sprite name=\"OreIcon\">";
-    private const string CoalName = "<sprite name=\"CoalIcon\">";
+    private const string IronIngotName = "<sprite name=\"IronIngotIcon\">";
 
     [SerializeField] private Image _background;
     [SerializeField] private TMP_Text _name;
@@ -60,16 +59,15 @@ public class PickItem : MonoBehaviour
         if (isSelected)
             _buttonText.text = "Обраний";
         else
-            _buttonText.text = _isPurchased ? "Обрати" : "Купити";
+            _buttonText.text = _isPurchased ? "Обрати" : "Зробити";
     }
 
     private string GetIcon(ResourceType resourceType)
     {
         return resourceType switch
         {
-            ResourceType.Ore => OreName,
             ResourceType.Rock => RockName,
-            ResourceType.Coal => CoalName,
+            ResourceType.IronIngot => IronIngotName,
             ResourceType.None => string.Empty,
             _ => throw new InvalidOperationException("Unknown resource type")
         };

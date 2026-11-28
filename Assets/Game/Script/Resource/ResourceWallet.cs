@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ResourceWallet : MonoBehaviour
@@ -5,10 +6,14 @@ public class ResourceWallet : MonoBehaviour
     [SerializeField] private ViewResourseOre _viewResourseOre;
     [SerializeField] private ViewResourseRock _viewResourseRock;
     [SerializeField] private ViewResourseCoal _viewResourseCoal;
+    [SerializeField] private ViewResourseIronIngot _viewResourseIronIngot;
 
     private int _rockAmount;
     private int _ironAmount;
     private int _coalAmount;
+    private int _ironIngotAmount;
+
+    public event Action Changed;
 
     private void Start()
     {
@@ -28,6 +33,7 @@ public class ResourceWallet : MonoBehaviour
             case ResourceType.Rock: _rockAmount += amount; break;
             case ResourceType.Ore: _ironAmount += amount; break;
             case ResourceType.Coal: _coalAmount += amount; break;
+            case ResourceType.IronIngot: _ironIngotAmount += amount; break;
             case ResourceType.None: return;
         }
 
@@ -41,6 +47,7 @@ public class ResourceWallet : MonoBehaviour
             ResourceType.Rock => _rockAmount,
             ResourceType.Ore => _ironAmount,
             ResourceType.Coal => _coalAmount,
+            ResourceType.IronIngot => _ironIngotAmount,
             _ => 0
         };
 
@@ -55,6 +62,7 @@ public class ResourceWallet : MonoBehaviour
             case ResourceType.Rock: _rockAmount -= amount; break;
             case ResourceType.Ore: _ironAmount -= amount; break;
             case ResourceType.Coal: _coalAmount -= amount; break;
+            case ResourceType.IronIngot: _ironAmount -= amount; break;
             default: return false;
         }
 
@@ -65,11 +73,14 @@ public class ResourceWallet : MonoBehaviour
 
     private void UpdateViewResource()
     {
-        if (_viewResourseOre != null)  _viewResourseOre.OreResourceShow(_ironAmount);
-          
-        if (_viewResourseRock != null)  _viewResourseRock.RockResourceShow(_rockAmount);
-          
-        if (_viewResourseCoal != null) _viewResourseCoal.CoalResourceShow(_coalAmount);      
+        if (_viewResourseOre != null) _viewResourseOre.OreResourceShow(_ironAmount);
+
+        if (_viewResourseRock != null) _viewResourseRock.RockResourceShow(_rockAmount);
+
+        if (_viewResourseCoal != null) _viewResourseCoal.CoalResourceShow(_coalAmount);
+
+        if (_viewResourseIronIngot != null) _viewResourseIronIngot.IronIngotResourceShow(_ironIngotAmount);
+        Changed?.Invoke();
     }
 
     public void SaveResource()
@@ -79,6 +90,7 @@ public class ResourceWallet : MonoBehaviour
         saveData.RockAmount = _rockAmount;
         saveData.OreAmount = _ironAmount;
         saveData.CoalAmount = _coalAmount;
+        saveData.IronIngotAmount = _ironIngotAmount;
 
         Save.SaveGame(saveData);
     }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.Overlays;
 using UnityEngine;
 
 public class Resource : MonoBehaviour
@@ -11,6 +10,7 @@ public class Resource : MonoBehaviour
     [SerializeField] private int _amount;
     [SerializeField] private HealthView _healthView;
     [SerializeField] private ResourceType _resourceType;
+    [SerializeField] private SFX _sfx;
 
     public event Action<ResourceType, int> ResourceDestroyed;
 
@@ -22,7 +22,7 @@ public class Resource : MonoBehaviour
             _id = $"{gameObject.scene.name}_{transform.position.x:F2}_{transform.position.y:F2}";
 
         SaveData saveData = Save.LoadGame();
-        if (saveData.MinedResources !=null && saveData.MinedResources.Contains(_id))
+        if (saveData.MinedResources != null && saveData.MinedResources.Contains(_id))
         {
             Destroy(gameObject);
             return;
@@ -33,18 +33,21 @@ public class Resource : MonoBehaviour
     {
         _health -= damage;
         _healthView.ShowHealth(_health, _maxHealth);
-    
+
+        _sfx.PlayPickSound();
         if (_health <= 0f)
         {
             ResourceDestroyed?.Invoke(_resourceType, _amount);
             SaveMiner();
+           
             Destroy(gameObject);
+            _sfx.PlayMinedResourseSound();
         }
     }
 
     private void SaveMiner()
     {
-       SaveData saveData = Save.LoadGame();
+        SaveData saveData = Save.LoadGame();
 
         if (saveData.MinedResources == null)
             saveData.MinedResources = new List<string>();

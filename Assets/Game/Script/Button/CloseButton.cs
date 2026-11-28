@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class CloseButton : MonoBehaviour
@@ -18,6 +17,6 @@ public class CloseButton : MonoBehaviour
 
     private void OnClick()
     {
-       _shopPanel.Hide();
+        _shopPanel.Hide();
     }
 }
