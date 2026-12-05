@@ -6,6 +6,7 @@ public class SFX : MonoBehaviour
     [SerializeField] private AudioClip _soundHammer;
     [SerializeField] private AudioClip _soundPick;
     [SerializeField] private AudioClip _soundMinedResourse;
+    [SerializeField] private AudioClip _soundSmelt;
 
     public void PlayPickSound()
     {
@@ -23,5 +24,10 @@ public class SFX : MonoBehaviour
     {
         if(_audioSource != null && _soundMinedResourse != null)
             _audioSource.PlayOneShot(_soundMinedResourse);
+    }
+    public void PlaySmeltSound()
+    {
+        if(_audioSource != null && _soundSmelt != null)
+            _audioSource.PlayOneShot(_soundSmelt);
     }
 }

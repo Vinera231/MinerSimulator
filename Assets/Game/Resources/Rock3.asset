@@ -62,7 +62,7 @@ MonoBehaviour:
     sprite: {fileID: 1806762593315652507, guid: 920d92426e7fec5428adfadb92e9fca7, type: 3}
   spriteInfoList: []
   fallbackSpriteAssets:
-  - {fileID: 11400000, guid: 0e1bfda98c98b4840b33b75f530f9fa2, type: 2}
+  - {fileID: 11400000, guid: 46f24ecfe822ede4a85fe860ca110e39, type: 2}
 --- !u!21 &4154030349212045
 Material:
   serializedVersion: 8

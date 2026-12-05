@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class ShopZona : MonoBehaviour
 {
@@ -8,21 +7,33 @@ public class ShopZona : MonoBehaviour
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private ShopShower _shopShower;
 
-    private void Start() =>
+    private void Start()
+    {
+        if(_textShop != null)
         _textShop.gameObject.SetActive(false);
+    }
 
     private void OnTriggerEnter2D()
     {
-        _textShop.gameObject.SetActive(true);
-        _inputReader.Entered += Open;
+        if (_textShop != null)
+            _textShop.gameObject.SetActive(true);
+
+        if (_inputReader != null)
+            _inputReader.Entered += Open;
     }
 
     private void OnTriggerExit2D()
     {
-        _textShop.gameObject.SetActive(false);
-        _inputReader.Entered -= Open;
+        if (_textShop != null)
+            _textShop.gameObject.SetActive(false);
+
+        if (_inputReader != null)
+            _inputReader.Entered -= Open;
     }
 
-    private void Open() =>
-        _shopShower.ShowPanel();
+    private void Open()
+    {
+        if (_shopShower != null)
+            _shopShower.ShowPanel();
+    }
 }

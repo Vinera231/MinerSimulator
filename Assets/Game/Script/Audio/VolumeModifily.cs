@@ -10,6 +10,9 @@ public class VolumeModifily : MonoBehaviour
     private const string Music = nameof(Music);
     private const string Sound = nameof(Sound);
 
+    private const string MusicPrefsKey = "MusicVolume";
+    private const string SoundPrefsKey = "SoundVolume";
+
     [SerializeField] private Slider _musicSlider;
     [SerializeField] private Slider _soundSlider;
     [SerializeField] private AudioMixer _audioMixer;
@@ -17,31 +20,52 @@ public class VolumeModifily : MonoBehaviour
     private float _minValueSlider;
     private float _maxValueSlider;
 
-    private void OnEnable()
+    private void Start()
     {
+        if (_musicSlider == null || _soundSlider == null || _audioMixer == null)
+        {
+            Debug.LogError("VolumeModifily: Не все поля назначены в инспекторе!");
+            return;
+        }
+
         _minValueSlider = _musicSlider.minValue;
         _maxValueSlider = _musicSlider.maxValue;
 
+        // 1. Загружаем сохранения (по умолчанию 0.7)
+        float savedMusic = PlayerPrefs.GetFloat(MusicPrefsKey, 0.7f);
+        float savedSound = PlayerPrefs.GetFloat(SoundPrefsKey, 0.7f);
+
+        // 2. Ставим ползунки в нужное положение БЕЗ вызова события OnValueChanged
+        _musicSlider.SetValueWithoutNotify(savedMusic);
+        _soundSlider.SetValueWithoutNotify(savedSound);
+
+        // 3. СРАЗУ применяем громкость к микшеру
+        SetLevel(Music, savedMusic);
+        SetLevel(Sound, savedSound);
+
+        // 4. Подписываемся на изменения
         _musicSlider.onValueChanged.AddListener(OnChangedMusic);
         _soundSlider.onValueChanged.AddListener(OnChangedSound);
-
-        OnChangedMusic(_musicSlider.value);
-        OnChangedSound(_soundSlider.value);
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        _musicSlider.onValueChanged.RemoveListener(OnChangedMusic);
-        _soundSlider.onValueChanged.RemoveListener(OnChangedSound);
+        if (_musicSlider != null) _musicSlider.onValueChanged.RemoveListener(OnChangedMusic);
+        if (_soundSlider != null) _soundSlider.onValueChanged.RemoveListener(OnChangedSound);
     }
 
     private void OnChangedSound(float value)
     {
         SetLevel(Sound, value);
+        PlayerPrefs.SetFloat(SoundPrefsKey, value);
+        PlayerPrefs.Save();
     }
+
     private void OnChangedMusic(float value)
     {
         SetLevel(Music, value);
+        PlayerPrefs.SetFloat(MusicPrefsKey, value);
+        PlayerPrefs.Save();
     }
 
     private void SetLevel(string group, float value)

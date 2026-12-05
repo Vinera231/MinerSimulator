@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,31 +7,28 @@ public class Foundry : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _textCoal;
     [SerializeField] private TextMeshProUGUI _textOre;
-    [SerializeField] private ViewResourseIronIngot _viewIronIngot;
     [SerializeField] private Slider _slider;
     [SerializeField] private ResourceWallet _resourceWallet;
     [SerializeField] private ButtonInformer _buttonInformer;
+    [SerializeField] private SFX _sfx;
+    [SerializeField] private float _timeSmelt = 1f;
+    [SerializeField] private Image _smeltProgress;
 
     private int _amountIronIngot;
+    private bool _isSmelting;
 
     private void OnEnable()
     {
-        _buttonInformer.Clicked += OnClick;
+        _buttonInformer.Clicked += Smelt;
         _slider.onValueChanged.AddListener(OnSliderValueChanged);
         _resourceWallet.Changed += UpdateSlider;
     }
 
     private void OnDisable()
     {
-        _buttonInformer.Clicked -= OnClick;
+        _buttonInformer.Clicked -= Smelt;
         _slider.onValueChanged.RemoveListener(OnSliderValueChanged);
         _resourceWallet.Changed -= UpdateSlider;
-    }
-
-    private void OnClick()
-    {
-        _viewIronIngot.IronIngotResourceShow(_amountIronIngot);
-        Smelt();
     }
 
     private void Start()
@@ -39,64 +36,67 @@ public class Foundry : MonoBehaviour
         _slider.wholeNumbers = true;
         _slider.minValue = 0;
 
+        if (_smeltProgress != null)
+            _smeltProgress.fillAmount = 0f;
+
         UpdateSlider();
     }
 
     public void OnSliderValueChanged(float _ = 0f)
     {
+        if (_isSmelting)
+            return;
+
         _amountIronIngot = Mathf.RoundToInt(_slider.value);
         UpdateAmountText();
     }
 
     public void Smelt()
     {
-        if (_amountIronIngot <= 0)
+        if (_isSmelting)
             return;
 
-        if (_resourceWallet.GetAmount(ResourceType.Coal) < _amountIronIngot)
+        int amount = _amountIronIngot;
+
+        if (amount <= 0)
             return;
 
-        if (_resourceWallet.GetAmount(ResourceType.Ore) < _amountIronIngot)
-            return;
+        _isSmelting = true;
+        _slider.interactable = false;
 
-        if (_resourceWallet.TrySpend(ResourceType.Coal, _amountIronIngot))
-            return;
-
-        if (_resourceWallet.TrySpend(ResourceType.Ore, _amountIronIngot))
-            return;
-
-        if(!_resourceWallet.TrySpend(ResourceType.Ore, _amountIronIngot))
+        if (!_resourceWallet.TrySpend(ResourceType.Coal, amount))
         {
-            _resourceWallet.AddResource(ResourceType.Coal, _amountIronIngot);
+            _isSmelting = false;
+            _slider.interactable = true;
             return;
         }
 
-        _resourceWallet.AddResource(ResourceType.IronIngot, _amountIronIngot);
+        if (!_resourceWallet.TrySpend(ResourceType.Ore, amount))
+        {
+            _resourceWallet.AddResource(ResourceType.Coal, amount);
+            _isSmelting = false;
+            _slider.interactable = true;
+            return;
+        }
 
-        UpdateSlider();
+        StartCoroutine(TimeForSmelt(amount));
     }
 
     private void UpdateSlider()
     {
+        if (_isSmelting)
+            return;
+
         int coal = _resourceWallet.GetAmount(ResourceType.Coal);
         int ore = _resourceWallet.GetAmount(ResourceType.Ore);
 
-        int maxAmount = Mathf.Max(0, Mathf.Min(coal, ore));
+        int maxAmount = Mathf.Min(coal, ore);
 
         _slider.maxValue = maxAmount;
+        _slider.interactable = maxAmount > 0;
 
-        if (maxAmount > 0)
-        {
-            _slider.interactable = true;
-            _slider.value = Mathf.Clamp(_amountIronIngot, 0, maxAmount);
-            _slider.value = _amountIronIngot;
-        }
-        else
-        {
-            _amountIronIngot = 0;
-            _slider.value = 0;
-            _slider.interactable = false;
-        }
+        _amountIronIngot = Mathf.Clamp(_amountIronIngot, 0, maxAmount);
+        _slider.value = _amountIronIngot;
 
         UpdateAmountText();
     }
@@ -104,12 +104,39 @@ public class Foundry : MonoBehaviour
     private void UpdateAmountText()
     {
         if (_textCoal != null)
-        {
             _textCoal.text = _amountIronIngot.ToString();
 
-        }
-      
-        if(_textOre != null)
+        if (_textOre != null)
             _textOre.text = _amountIronIngot.ToString();
+    }
+
+    private IEnumerator TimeForSmelt(int amount)
+    {
+        float duration = amount * _timeSmelt;
+        float elapsed = 0f;
+
+        if (_smeltProgress != null)
+            _smeltProgress.fillAmount = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            if (_smeltProgress != null)
+                _smeltProgress.fillAmount = Mathf.Clamp01(elapsed / duration);
+
+            yield return null;
+        }
+
+        if (_smeltProgress != null)
+            _smeltProgress.fillAmount = 0f;
+
+        _isSmelting = false;
+
+        // ВАЖНО: используем amount, а не _amountIronIngot
+        _resourceWallet.AddResource(ResourceType.IronIngot, amount);
+
+        if (_sfx != null)
+            _sfx.PlaySmeltSound();
     }
 }
