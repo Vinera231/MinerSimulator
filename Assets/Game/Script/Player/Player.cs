@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 
 public class Player : MonoBehaviour
@@ -9,10 +10,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float _maxHeight = 5f;
     [SerializeField] private float _minPosition = -7f;
     [SerializeField] private float _maxPosition = 7f;
+    [SerializeField] private  Rigidbody2D  _rigidbody;
 
     private float _rotationPlayer = 180f;
 
-    private void Update()
+    private void FixedUpdate()
     {
         float moveX = _inputReader.MoveHorizontal;
         float moveY = _inputReader.MoveVertical;
@@ -27,8 +29,7 @@ public class Player : MonoBehaviour
         position.y = Mathf.Clamp(position.y, _minHeight, _maxHeight);
         position.x = Mathf.Clamp(position.x,_minPosition,_maxPosition);
 
-
-        transform.position = position;
+        _rigidbody.MovePosition(position);
 
         if (moveX < 0f)
         {

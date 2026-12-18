@@ -305,7 +305,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -333,11 +333,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4da9e5c7855a5ad4bbbd8d75b1a5a0ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resource
+  _id: 
   _health: 100
   _maxHealth: 100
   _amount: 10
   _healthView: {fileID: 2273034299862176629}
   _resourceType: 0
+  _sfx: {fileID: 0}
 --- !u!1 &6065740172589222078
 GameObject:
   m_ObjectHideFlags: 0

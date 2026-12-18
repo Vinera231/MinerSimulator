@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4486303136152393777}
   - component: {fileID: 6217382649392158597}
   - component: {fileID: 3728291790471843831}
+  - component: {fileID: 2398730857714215497}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -161,6 +162,7 @@ MonoBehaviour:
   _maxHeight: 5
   _minPosition: -7
   _maxPosition: 7
+  _rigidbody: {fileID: 2398730857714215497}
 --- !u!114 &3728291790471843831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,6 +180,33 @@ MonoBehaviour:
   - {fileID: 6067717774249020030}
   - {fileID: 6155223898233208571}
   - {fileID: 1454679400810703654}
+--- !u!50 &2398730857714215497
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9025042778044847846}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
 --- !u!1001 &4350183948989863043
 PrefabInstance:
   m_ObjectHideFlags: 0
