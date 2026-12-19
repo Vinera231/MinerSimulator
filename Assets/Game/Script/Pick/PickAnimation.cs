@@ -23,9 +23,4 @@ public class PickAnimation : MonoBehaviour
         IsPlaying = true;
         _animator.Play(s_attackAnimationID, 0, 0f);
     }
-
-    public void OnAttackAnimationEnd()
-    {
-        IsPlaying = false;
-    }
 }

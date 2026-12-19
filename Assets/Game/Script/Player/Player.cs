@@ -13,31 +13,57 @@ public class Player : MonoBehaviour
     [SerializeField] private  Rigidbody2D  _rigidbody;
 
     private float _rotationPlayer = 180f;
+    private Vector2 _moveDirection;
+
+    private void Awake()
+    {
+        _rigidbody = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        MoveInput();
+        RotationPlayer();
+    }
 
     private void FixedUpdate()
+    {
+        MovePlayer();
+    }
+
+    private void MoveInput()
     {
         float moveX = _inputReader.MoveHorizontal;
         float moveY = _inputReader.MoveVertical;
 
-        Vector2 moveDirection = new Vector2(moveX, moveY).normalized;
+        _moveDirection = new Vector2(moveX, moveY).normalized;
+    }
 
-        Vector3 position = transform.position;
+    private void MovePlayer()
+    {
+        Vector2 velocity = _moveDirection * _speed;
+        Vector2 position = transform.position;
 
-        position.x += moveDirection.x * _speed * Time.deltaTime;
-        position.y += moveDirection.y * _speed * Time.deltaTime;
+        if (position.x <= _minPosition && velocity.x < 0f)
+            velocity.x = 0f;
 
-        position.y = Mathf.Clamp(position.y, _minHeight, _maxHeight);
-        position.x = Mathf.Clamp(position.x,_minPosition,_maxPosition);
+        if(position.x >= _maxPosition && velocity.x > 0f)
+            velocity.x = 0f;
 
-        _rigidbody.MovePosition(position);
+        if (position.y <= _minHeight && velocity.y < 0f)
+            velocity.y = 0f;
 
-        if (moveX < 0f)
-        {
+        if(position.y >= _maxHeight &&  velocity.y > 0f)
+            velocity.y = 0f;
+
+        _rigidbody.linearVelocity = velocity;
+    }
+
+    private void RotationPlayer()
+    {
+        if (_moveDirection.x < 0f)
             transform.rotation = Quaternion.Euler(0f, _rotationPlayer, 0f);
-        }
-        else if (moveX > 0f)
-        {
-            transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-        }
+        else if (_moveDirection.x > 0f)
+            transform.rotation = Quaternion.identity;
     }
 }

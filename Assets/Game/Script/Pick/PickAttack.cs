@@ -5,6 +5,7 @@ public class PickAttack : MonoBehaviour, IPickAttack
 {
     [SerializeField] private float _damage = 10f;
     [SerializeField] private LayerMask _resourceLayer;
+    [SerializeField] private SFX _sfx;
 
     private PickAnimation _pickAnimation;
     private Resource _resource;
@@ -55,7 +56,8 @@ public class PickAttack : MonoBehaviour, IPickAttack
     private void Attack()
     {
         if (_pickAnimation != null)
-        _pickAnimation.PlayAttack();
+            _pickAnimation.PlayAttack();
+        _sfx.PlaySwingSound();
 
         if (_resource != null)
             _resource.MineResource(Damage);

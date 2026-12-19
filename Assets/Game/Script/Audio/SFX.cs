@@ -7,11 +7,12 @@ public class SFX : MonoBehaviour
     [SerializeField] private AudioClip _soundPick;
     [SerializeField] private AudioClip _soundMinedResourse;
     [SerializeField] private AudioClip _soundSmelt;
+    [SerializeField] private AudioClip _soundSwing;
 
     public void PlayPickSound()
     {
-       if(_audioSource != null && _soundPick != null) 
-        _audioSource.PlayOneShot(_soundPick);
+        if (_audioSource != null && _soundPick != null)
+            _audioSource.PlayOneShot(_soundPick);
     }
 
     public void PlayHammerSound()
@@ -22,12 +23,24 @@ public class SFX : MonoBehaviour
 
     public void PlayMinedResourseSound()
     {
-        if(_audioSource != null && _soundMinedResourse != null)
+        if (_audioSource != null && _soundMinedResourse != null)
             _audioSource.PlayOneShot(_soundMinedResourse);
     }
     public void PlaySmeltSound()
     {
-        if(_audioSource != null && _soundSmelt != null)
+        if (_audioSource != null && _soundSmelt != null)
             _audioSource.PlayOneShot(_soundSmelt);
+    }
+
+    public void PlaySwingSound()
+    {
+        if (_audioSource != null && _soundSwing != null)
+            _audioSource.PlayOneShot(_soundSwing);
+    }
+
+    public void StopPlaySwingSound()
+    {
+        if(_soundSwing = null)
+        _audioSource.Stop();
     }
 }

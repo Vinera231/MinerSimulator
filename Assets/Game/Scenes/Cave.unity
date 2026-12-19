@@ -440,6 +440,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 39097733133768521, guid: a18c0df8814787044a2fc0e70617c94b, type: 3}
+      propertyPath: m_Size.x
+      value: 0.7268714
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: a18c0df8814787044a2fc0e70617c94b, type: 3}
+      propertyPath: m_Size.y
+      value: 0.6537628
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: a18c0df8814787044a2fc0e70617c94b, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.035940945
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: a18c0df8814787044a2fc0e70617c94b, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.12219834
+      objectReference: {fileID: 0}
     - target: {fileID: 1016203447292544322, guid: a18c0df8814787044a2fc0e70617c94b, type: 3}
       propertyPath: _id
       value: Coal
@@ -685,6 +701,7 @@ MonoBehaviour:
   _soundPick: {fileID: 8300000, guid: f6d6bf579171be24f8711fc3b24a3373, type: 3}
   _soundMinedResourse: {fileID: 8300000, guid: 1e06437dc8b463a44aac2ec2c8dbc6b1, type: 3}
   _soundSmelt: {fileID: 8300000, guid: 02bed9f7c31f72b42b24dd9ec19d6260, type: 3}
+  _soundSwing: {fileID: 0}
 --- !u!82 &692208274
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1547,6 +1564,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3480489122562121311, guid: 9f9cc4a6962c6b24ab6a7d41921bf8f8, type: 3}
+      propertyPath: _sfx
+      value: 
+      objectReference: {fileID: 692208273}
+    - target: {fileID: 3535973072046500570, guid: 9f9cc4a6962c6b24ab6a7d41921bf8f8, type: 3}
+      propertyPath: _sfx
+      value: 
+      objectReference: {fileID: 692208273}
     - target: {fileID: 5235268303364377532, guid: 9f9cc4a6962c6b24ab6a7d41921bf8f8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3685311
@@ -1599,6 +1624,10 @@ PrefabInstance:
       propertyPath: _inputReader
       value: 
       objectReference: {fileID: 1052963671}
+    - target: {fileID: 8148875233280134018, guid: 9f9cc4a6962c6b24ab6a7d41921bf8f8, type: 3}
+      propertyPath: _sfx
+      value: 
+      objectReference: {fileID: 692208273}
     - target: {fileID: 9025042778044847846, guid: 9f9cc4a6962c6b24ab6a7d41921bf8f8, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1855,6 +1884,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Size.x
+      value: 1.7475854
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Size.y
+      value: 1.3869529
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.043128908
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.021564364
+      objectReference: {fileID: 0}
     - target: {fileID: 1016203447292544322, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
       propertyPath: _id
       value: Ore1
@@ -2432,6 +2477,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Size.x
+      value: 2.178161
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Size.y
+      value: 1.7720082
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0059167147
+      objectReference: {fileID: 0}
+    - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.029486418
+      objectReference: {fileID: 0}
     - target: {fileID: 39097733133768521, guid: 787c84e200d02934fac8e5406cc11375, type: 3}
       propertyPath: m_AutoTiling
       value: 1

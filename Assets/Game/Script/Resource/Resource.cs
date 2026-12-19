@@ -34,7 +34,9 @@ public class Resource : MonoBehaviour
         _health -= damage;
         _healthView.ShowHealth(_health, _maxHealth);
 
+        _sfx.StopPlaySwingSound();
         _sfx.PlayPickSound();
+
         if (_health <= 0f)
         {
             ResourceDestroyed?.Invoke(_resourceType, _amount);
